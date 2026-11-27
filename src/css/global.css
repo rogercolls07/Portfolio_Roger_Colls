@@ -1,0 +1,89 @@
+/* src/css/global.css */
+:root {
+  --blau: #43669a;
+  --blau-fosc: #2f4a73;
+  --blau-clar: #d9e0ec;
+  --text: #1f2937;
+  --text-suau: #4b5563;
+  --fons: #ffffff;
+  --radi: 12px;
+  --ample-max: 1000px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+body {
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: var(--text);
+  background: var(--fons);
+  line-height: 1.6;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul {
+  list-style: none;
+}
+
+.contenidor {
+  width: min(100% - 2rem, var(--ample-max));
+  margin-inline: auto;
+}
+
+.seccio {
+  padding: 4rem 0;
+}
+
+.titol-seccio {
+  display: inline-block;
+  background: var(--blau);
+  color: #fff;
+  padding: 0.4rem 1.2rem;
+  border-radius: 6px;
+  font-size: 1.4rem;
+  margin-bottom: 2rem;
+}
+
+.boto {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--radi);
+  font-weight: 600;
+  border: 2px solid var(--blau);
+  transition: transform 0.2s, background 0.2s, color 0.2s;
+}
+
+.boto:hover {
+  transform: translateY(-2px);
+}
+
+.boto-primari {
+  background: var(--blau);
+  color: #fff;
+}
+
+.boto-primari:hover {
+  background: var(--blau-fosc);
+}
+
+.boto-secundari {
+  color: var(--blau);
+}
+
+.boto-secundari:hover {
+  background: var(--blau-clar);
+}
