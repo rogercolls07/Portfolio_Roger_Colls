@@ -1,0 +1,146 @@
+---
+// src/components/About.astro
+const hardSkills = ['HTML', 'CSS', 'JavaScript', 'Java', 'Git'];
+const softSkills = [
+  'Resiliència i adaptabilitat',
+  'Pensament crític',
+  'Treball en equip i col·laboració',
+  'Resolució de conflictes',
+];
+const idiomes = [
+  { nom: 'Català', nivell: 'Bilingüe o nadiu' },
+  { nom: 'Castellà', nivell: 'Bilingüe o nadiu' },
+  { nom: 'Anglès', nivell: 'B2 First Certificate assolit · C1 en procés' },
+];
+const formacio = [
+  {
+    centre: 'La Salle de Gràcia',
+    estudis: "Desenvolupament d'Aplicacions Web",
+    anys: '2025 - Actualitat',
+  },
+  {
+    centre: 'Escola Jesuïtes del Clot',
+    estudis: 'Batxillerat tecnològic',
+    anys: '2023 - 2025',
+  },
+];
+---
+
+<section id="sobre-mi" class="seccio">
+  <div class="contenidor">
+    <h2 class="titol-seccio" data-reveal>Sobre mi</h2>
+
+    <p class="about__text" data-reveal>
+      Sóc estudiant del cicle formatiu de grau superior de Desenvolupament
+      d'Aplicacions Web (DAW) amb una base tècnica sòlida en HTML, CSS i
+      JavaScript per al desenvolupament Front-end. Utilitzo Git per al control
+      de versions i destaco per la meva capacitat de treball en equip en els
+      projectes acadèmics. Busco activament pràctiques (FCT) per posar en
+      pràctica aquests coneixements en l'entorn laboral.
+    </p>
+
+    <div class="about__graella">
+      <article class="targeta" data-reveal>
+        <h3>Hard skills</h3>
+        <ul class="etiquetes">
+          {hardSkills.map((skill) => <li class="etiqueta">{skill}</li>)}
+        </ul>
+      </article>
+
+      <article class="targeta" data-reveal>
+        <h3>Soft skills</h3>
+        <ul class="llista">
+          {softSkills.map((skill) => <li>{skill}</li>)}
+        </ul>
+      </article>
+
+      <article class="targeta" data-reveal>
+        <h3>Idiomes</h3>
+        <ul class="llista">
+          {
+            idiomes.map((idioma) => (
+              <li>
+                <strong>{idioma.nom}</strong>
+                <span>{idioma.nivell}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </article>
+
+      <article class="targeta" data-reveal>
+        <h3>Dades acadèmiques</h3>
+        <ul class="llista">
+          {
+            formacio.map((f) => (
+              <li>
+                <strong>{f.centre}</strong>
+                <span>{f.estudis}</span>
+                <span class="anys">{f.anys}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about__text {
+    max-width: 70ch;
+    margin-bottom: 2.5rem;
+  }
+
+  .about__graella {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .targeta {
+    background: var(--blau-clar);
+    border-radius: var(--radi);
+    padding: 1.5rem;
+  }
+
+  .targeta h3 {
+    color: var(--blau-fosc);
+    margin-bottom: 1rem;
+  }
+
+  .etiquetes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .etiqueta {
+    background: var(--blau);
+    color: #fff;
+    padding: 0.3rem 0.9rem;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  .llista {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  .llista li {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .llista span {
+    color: var(--text-suau);
+    font-size: 0.95rem;
+  }
+
+  .anys {
+    font-size: 0.85rem;
+  }
+</style>
