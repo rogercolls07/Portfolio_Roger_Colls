@@ -1,0 +1,116 @@
+---
+// src/components/Projects.astro
+const projectes = [
+  {
+    titol: 'Travel Dashboard',
+    descripcio:
+      "Aplicació web interactiva feta només amb HTML5, CSS i JavaScript vanilla. Permet consultar informació útil abans de viatjar: selector de cinc ciutats (Barcelona, London, Paris, New York i Tokyo), targeta resum, meteorologia amb API i conversor d'euros a la moneda local.",
+    tecnologies: ['HTML', 'CSS', 'JavaScript', 'APIs'],
+    enllac: 'https://github.com/rogercolls07/traveldashboard',
+    textEnllac: 'Veure a GitHub',
+  },
+  {
+    titol: 'JavaCar - Gestió de lloguer de vehicles',
+    descripcio:
+      'Aplicació en Java amb POO avançada: herència, interfícies i classes abstractes. Inclou càlcul de preus dinàmics, gestió de flotes (cotxes, motos i furgonetes), documentació UML i càlcul automàtic de les etiquetes ambientals de la DGT.',
+    tecnologies: ['Java', 'POO', 'UML'],
+    enllac: 'https://github.com/rogercolls07/practica-javacar-rogercolls07',
+    textEnllac: 'Veure a GitHub',
+  },
+  {
+    titol: 'Treball de Recerca: IA Generativa en l\'Educació',
+    descripcio:
+      "Treball en equip amb dos companys sobre aplicacions, beneficis i riscos de la IA generativa a l'educació. Combina investigació teòrica amb enquestes a professors i alumnes. Nota de 10 i segon millor TdR de l'escola en totes les modalitats de Batxillerat.",
+    tecnologies: ['Recerca', 'Prompt engineering', 'Treball en equip'],
+    enllac:
+      'https://docs.google.com/document/d/1uT39c5zfMXfEQ2Dg-ImnhUoHwd8BRnUgffGNK4DKalM/edit?usp=sharing',
+    textEnllac: 'Llegir el treball',
+  },
+];
+---
+
+<section id="projectes" class="seccio seccio--clara">
+  <div class="contenidor">
+    <h2 class="titol-seccio" data-reveal>Projectes</h2>
+
+    <div class="projectes__graella">
+      {
+        projectes.map((p) => (
+          <article class="projecte" data-reveal>
+            <h3>{p.titol}</h3>
+            <p>{p.descripcio}</p>
+            <ul class="etiquetes">
+              {p.tecnologies.map((t) => (
+                <li class="etiqueta">{t}</li>
+              ))}
+            </ul>
+            <a
+              href={p.enllac}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="boto boto-secundari"
+            >
+              {p.textEnllac}
+            </a>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .seccio--clara {
+    background: #f3f5f9;
+  }
+
+  .projectes__graella {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .projecte {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    background: #fff;
+    border-radius: var(--radi);
+    padding: 1.5rem;
+    box-shadow: 0 2px 10px rgb(0 0 0 / 0.08);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .projecte:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgb(0 0 0 / 0.12);
+  }
+
+  .projecte h3 {
+    color: var(--blau-fosc);
+  }
+
+  .projecte p {
+    color: var(--text-suau);
+    flex-grow: 1;
+  }
+
+  .projecte .boto {
+    align-self: flex-start;
+  }
+
+  .etiquetes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .etiqueta {
+    background: var(--blau-clar);
+    color: var(--blau-fosc);
+    padding: 0.25rem 0.8rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+</style>
