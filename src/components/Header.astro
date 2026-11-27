@@ -1,0 +1,62 @@
+---
+// src/components/Header.astro
+const enllacos = [
+  { text: 'Sobre mi', href: '#sobre-mi' },
+  { text: 'Projectes', href: '#projectes' },
+  { text: 'Contacte', href: '#contacte' },
+];
+---
+
+<header class="capcalera">
+  <div class="contenidor capcalera__interior">
+    <a href="#inici" class="capcalera__logo">Roger Colls</a>
+    <nav>
+      <ul class="capcalera__menu">
+        {
+          enllacos.map((enllac) => (
+            <li>
+              <a href={enllac.href}>{enllac.text}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .capcalera {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--blau);
+    color: #fff;
+  }
+
+  .capcalera__interior {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 0;
+  }
+
+  .capcalera__logo {
+    font-size: 1.3rem;
+    font-weight: 700;
+  }
+
+  .capcalera__menu {
+    display: flex;
+    gap: 1.5rem;
+  }
+
+  .capcalera__menu a {
+    padding-bottom: 2px;
+    border-bottom: 2px solid transparent;
+    transition: border-color 0.2s;
+  }
+
+  .capcalera__menu a:hover {
+    border-color: #fff;
+  }
+</style>
