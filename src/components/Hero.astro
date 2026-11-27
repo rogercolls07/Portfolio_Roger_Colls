@@ -1,0 +1,57 @@
+---
+// src/components/Hero.astro
+---
+
+<section id="inici" class="hero">
+  <div class="contenidor hero__interior">
+    <p class="hero__salutacio">Hola, sóc</p>
+    <h1 class="hero__nom">Roger Colls Téllez</h1>
+    <p class="hero__rol">Estudiant de Desenvolupament d'Aplicacions Web</p>
+    <p class="hero__descripcio">
+      Em dedico al desenvolupament Front-end amb HTML, CSS i JavaScript.
+      Busco activament pràctiques (FCT) per aplicar els meus coneixements.
+    </p>
+    <div class="hero__botons">
+      <a href="#projectes" class="boto boto-primari">Veure projectes</a>
+      <a href="#contacte" class="boto boto-secundari">Contacta amb mi</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    background: var(--blau-clar);
+    padding: 6rem 0;
+  }
+
+  .hero__salutacio {
+    color: var(--blau);
+    font-weight: 600;
+    letter-spacing: 0.05em;
+  }
+
+  .hero__nom {
+    font-size: clamp(2.2rem, 6vw, 3.8rem);
+    color: var(--blau-fosc);
+    line-height: 1.1;
+    margin: 0.25rem 0 0.5rem;
+  }
+
+  .hero__rol {
+    font-size: 1.3rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-suau);
+  }
+
+  .hero__descripcio {
+    max-width: 55ch;
+    margin: 1.5rem 0 2rem;
+  }
+
+  .hero__botons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+</style>
