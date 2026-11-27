@@ -1,0 +1,20 @@
+---
+// src/components/Footer.astro
+const any = new Date().getFullYear();
+---
+
+<footer class="peu">
+  <div class="contenidor">
+    <p>© {any} Roger Colls Téllez · Fet amb Astro, HTML, CSS i JavaScript</p>
+  </div>
+</footer>
+
+<style>
+  .peu {
+    background: var(--blau-fosc);
+    color: #fff;
+    text-align: center;
+    padding: 1.5rem 0;
+    font-size: 0.9rem;
+  }
+</style>
