@@ -1,6 +1,5 @@
 ---
 // src/layouts/Layout.astro
-import './css/global.css';
 import Header from '../components/Header.astro';
 
 interface Props {
@@ -29,3 +28,8 @@ const { title = 'Roger Colls | Estudiant de DAW' } = Astro.props;
     </main>
   </body>
 </html>
+
+
+<style is:global>
+  @import '../styles/global.css';
+</style>
