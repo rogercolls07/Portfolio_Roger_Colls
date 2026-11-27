@@ -10,8 +10,20 @@ const enllacos = [
 <header class="capcalera">
   <div class="contenidor capcalera__interior">
     <a href="#inici" class="capcalera__logo">Roger Colls</a>
+
+    <button
+      class="menu-toggle"
+      aria-label="Obrir o tancar el menú"
+      aria-expanded="false"
+      aria-controls="menu"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
     <nav>
-      <ul class="capcalera__menu">
+      <ul class="capcalera__menu" id="menu">
         {
           enllacos.map((enllac) => (
             <li>
@@ -56,7 +68,53 @@ const enllacos = [
     transition: border-color 0.2s;
   }
 
-  .capcalera__menu a:hover {
+  .capcalera__menu a:hover,
+  .capcalera__menu a.actiu {
     border-color: #fff;
+  }
+
+  /* Botó hamburguesa (amagat a escriptori) */
+  .menu-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.25rem;
+  }
+
+  .menu-toggle span {
+    width: 26px;
+    height: 3px;
+    background: #fff;
+    border-radius: 2px;
+  }
+
+  @media (max-width: 700px) {
+    .menu-toggle {
+      display: flex;
+    }
+
+    .capcalera__menu {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      flex-direction: column;
+      gap: 0;
+      background: var(--blau-fosc);
+      padding: 0.5rem 1rem 1rem;
+    }
+
+    .capcalera__menu.obert {
+      display: flex;
+    }
+
+    .capcalera__menu a {
+      display: block;
+      padding: 0.75rem 0;
+    }
   }
 </style>
