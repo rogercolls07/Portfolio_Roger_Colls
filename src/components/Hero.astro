@@ -4,23 +4,33 @@
 
 <section id="inici" class="hero">
   <div class="contenidor hero__interior">
-    <p class="hero__salutacio">Hola, sóc</p>
+    <p class="hero__salutacio">👋 Hola, sóc</p>
     <h1 class="hero__nom">Roger Colls Téllez</h1>
-    <p class="hero__rol">Estudiant de Desenvolupament d'Aplicacions Web</p>
+    <p class="hero__rol">💻 Estudiant de Desenvolupament d'Aplicacions Web</p>
+
     <p class="hero__descripcio">
-      Em dedico al desenvolupament Front-end amb HTML, CSS i JavaScript.
-      Busco activament pràctiques (FCT) per aplicar els meus coneixements.
+      Em dedico al desenvolupament <strong>Front-end</strong> amb
+      <strong>HTML</strong>, <strong>CSS</strong> i <strong>JavaScript</strong>.
+      Busco activament <strong>pràctiques (FCT)</strong> per aplicar els meus
+      coneixements.
     </p>
+
+    <ul class="hero__dades">
+      <li>📍 Barcelona</li>
+      <li>🎓 La Salle de Gràcia</li>
+      <li class="hero__disponible">🟢 Disponible per a FCT</li>
+    </ul>
+
     <div class="hero__botons">
-      <a href="#projectes" class="boto boto-primari">Veure projectes</a>
-      <a href="#contacte" class="boto boto-secundari">Contacta amb mi</a>
+      <a href="#projectes" class="boto boto-primari">🚀 Veure projectes</a>
+      <a href="#contacte" class="boto boto-secundari">✉️ Contacta amb mi</a>
     </div>
   </div>
 </section>
 
 <style>
   .hero {
-    background: var(--blau-clar);
+    background: linear-gradient(135deg, var(--blau-clar), #f3f5f9);
     padding: 6rem 0;
   }
 
@@ -38,15 +48,39 @@
   }
 
   .hero__rol {
-    font-size: 1.3rem;
-    letter-spacing: 0.08em;
+    font-size: 1.2rem;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--text-suau);
   }
 
   .hero__descripcio {
     max-width: 55ch;
-    margin: 1.5rem 0 2rem;
+    margin: 1.5rem 0 1.2rem;
+  }
+
+  .hero__descripcio strong {
+    color: var(--blau-fosc);
+  }
+
+  .hero__dades {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-bottom: 2rem;
+  }
+
+  .hero__dades li {
+    background: #fff;
+    padding: 0.35rem 0.9rem;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    box-shadow: 0 1px 4px rgb(0 0 0 / 0.1);
+  }
+
+  .hero__disponible {
+    color: #166534;
   }
 
   .hero__botons {

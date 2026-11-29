@@ -2,16 +2,19 @@
 // src/components/Contact.astro
 const contactes = [
   {
+    icona: '✉️',
     nom: 'Email',
     text: 'roger.colls@gmail.com',
     href: 'mailto:roger.colls@gmail.com',
   },
   {
+    icona: '💼',
     nom: 'LinkedIn',
     text: 'Roger Colls Téllez',
     href: 'https://www.linkedin.com/in/roger-colls-33b5143a9/',
   },
   {
+    icona: '💻',
     nom: 'GitHub',
     text: 'rogercolls07',
     href: 'https://github.com/rogercolls07',
@@ -21,10 +24,11 @@ const contactes = [
 
 <section id="contacte" class="seccio">
   <div class="contenidor">
-    <h2 class="titol-seccio" data-reveal>Contacte</h2>
+    <h2 class="titol-seccio" data-reveal>📫 Contacte</h2>
     <p class="contacte__text" data-reveal>
-      Busco unes pràctiques (FCT) on seguir aprenent com a desenvolupador web.
-      Si vols parlar d'una oportunitat o d'algun projecte, escriu-me!
+      Busco unes <strong>pràctiques (FCT)</strong> on seguir aprenent com a
+      desenvolupador web. Si vols parlar d'una oportunitat o d'algun projecte,
+      <strong>escriu-me!</strong>
     </p>
 
     <ul class="contacte__llista">
@@ -37,8 +41,11 @@ const contactes = [
               target={c.href.startsWith('http') ? '_blank' : undefined}
               rel="noopener noreferrer"
             >
-              <span class="contacte__nom">{c.nom}</span>
-              <span>{c.text}</span>
+              <span class="contacte__icona">{c.icona}</span>
+              <span>
+                <strong class="contacte__nom">{c.nom}</strong>
+                <span class="contacte__text-enllac">{c.text}</span>
+              </span>
             </a>
           </li>
         ))
@@ -53,28 +60,42 @@ const contactes = [
     margin-bottom: 2rem;
   }
 
+  .contacte__text strong {
+    color: var(--blau-fosc);
+  }
+
   .contacte__llista {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
     gap: 1rem;
   }
 
   .contacte__enllac {
     display: flex;
-    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
     padding: 1.2rem 1.5rem;
     background: var(--blau-clar);
     border-radius: var(--radi);
-    transition: background 0.2s, color 0.2s;
+    transition: background 0.2s, color 0.2s, transform 0.2s;
   }
 
   .contacte__enllac:hover {
     background: var(--blau);
     color: #fff;
+    transform: translateY(-2px);
+  }
+
+  .contacte__icona {
+    font-size: 2rem;
   }
 
   .contacte__nom {
-    font-weight: 700;
+    display: block;
     font-size: 1.1rem;
+  }
+
+  .contacte__text-enllac {
+    font-size: 0.95rem;
   }
 </style>

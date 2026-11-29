@@ -1,24 +1,32 @@
 ---
 // src/components/About.astro
-const hardSkills = ['HTML', 'CSS', 'JavaScript', 'Java', 'Git'];
+const hardSkills = [
+  { icona: '🌐', nom: 'HTML' },
+  { icona: '🎨', nom: 'CSS' },
+  { icona: '⚡', nom: 'JavaScript' },
+  { icona: '☕', nom: 'Java' },
+  { icona: '🔀', nom: 'Git' },
+];
 const softSkills = [
-  'Resiliència i adaptabilitat',
-  'Pensament crític',
-  'Treball en equip i col·laboració',
-  'Resolució de conflictes',
+  { icona: '🔄', nom: 'Resiliència i adaptabilitat' },
+  { icona: '🧠', nom: 'Pensament crític' },
+  { icona: '🤝', nom: 'Treball en equip i col·laboració' },
+  { icona: '🕊️', nom: 'Resolució de conflictes' },
 ];
 const idiomes = [
-  { nom: 'Català', nivell: 'Bilingüe o nadiu' },
-  { nom: 'Castellà', nivell: 'Bilingüe o nadiu' },
-  { nom: 'Anglès', nivell: 'B2 First Certificate assolit · C1 en procés' },
+  { icona: '🏴', nom: 'Català', nivell: 'Bilingüe o nadiu' },
+  { icona: '🇪🇸', nom: 'Castellà', nivell: 'Bilingüe o nadiu' },
+  { icona: '🇬🇧', nom: 'Anglès', nivell: 'B2 First Certificate assolit · C1 en procés' },
 ];
 const formacio = [
   {
+    icona: '🎓',
     centre: 'La Salle de Gràcia',
     estudis: "Desenvolupament d'Aplicacions Web",
     anys: '2025 - Actualitat',
   },
   {
+    icona: '📚',
     centre: 'Escola Jesuïtes del Clot',
     estudis: 'Batxillerat tecnològic',
     anys: '2023 - 2025',
@@ -28,40 +36,27 @@ const formacio = [
 
 <section id="sobre-mi" class="seccio">
   <div class="contenidor">
-    <h2 class="titol-seccio" data-reveal>Sobre mi</h2>
+    <h2 class="titol-seccio" data-reveal>🙋 Sobre mi</h2>
 
     <p class="about__text" data-reveal>
-      Sóc estudiant del cicle formatiu de grau superior de Desenvolupament
-      d'Aplicacions Web (DAW) amb una base tècnica sòlida en HTML, CSS i
-      JavaScript per al desenvolupament Front-end. Utilitzo Git per al control
-      de versions i destaco per la meva capacitat de treball en equip en els
-      projectes acadèmics. Busco activament pràctiques (FCT) per posar en
-      pràctica aquests coneixements en l'entorn laboral.
+      Sóc estudiant del cicle formatiu de grau superior de
+      <strong>Desenvolupament d'Aplicacions Web (DAW)</strong> amb una base
+      tècnica sòlida en <strong>HTML, CSS i JavaScript</strong> per al
+      desenvolupament Front-end. Utilitzo <strong>Git</strong> per al control de
+      versions i destaco per la meva <strong>capacitat de treball en equip</strong>
+      en els projectes acadèmics. Busco activament
+      <strong>pràctiques (FCT)</strong> per posar en pràctica aquests
+      coneixements en l'entorn laboral.
     </p>
 
     <div class="about__graella">
       <article class="targeta" data-reveal>
-        <h3>Hard skills</h3>
+        <h3>🛠️ Hard skills</h3>
         <ul class="etiquetes">
-          {hardSkills.map((skill) => <li class="etiqueta">{skill}</li>)}
-        </ul>
-      </article>
-
-      <article class="targeta" data-reveal>
-        <h3>Soft skills</h3>
-        <ul class="llista">
-          {softSkills.map((skill) => <li>{skill}</li>)}
-        </ul>
-      </article>
-
-      <article class="targeta" data-reveal>
-        <h3>Idiomes</h3>
-        <ul class="llista">
           {
-            idiomes.map((idioma) => (
-              <li>
-                <strong>{idioma.nom}</strong>
-                <span>{idioma.nivell}</span>
+            hardSkills.map((s) => (
+              <li class="etiqueta">
+                {s.icona} {s.nom}
               </li>
             ))
           }
@@ -69,14 +64,48 @@ const formacio = [
       </article>
 
       <article class="targeta" data-reveal>
-        <h3>Dades acadèmiques</h3>
+        <h3>🤝 Soft skills</h3>
+        <ul class="llista">
+          {
+            softSkills.map((s) => (
+              <li class="llista__fila">
+                <span class="icona">{s.icona}</span>
+                <strong>{s.nom}</strong>
+              </li>
+            ))
+          }
+        </ul>
+      </article>
+
+      <article class="targeta" data-reveal>
+        <h3>🌍 Idiomes</h3>
+        <ul class="llista">
+          {
+            idiomes.map((i) => (
+              <li class="llista__fila">
+                <span class="icona">{i.icona}</span>
+                <div>
+                  <strong>{i.nom}</strong>
+                  <span class="detall">{i.nivell}</span>
+                </div>
+              </li>
+            ))
+          }
+        </ul>
+      </article>
+
+      <article class="targeta" data-reveal>
+        <h3>🎓 Dades acadèmiques</h3>
         <ul class="llista">
           {
             formacio.map((f) => (
-              <li>
-                <strong>{f.centre}</strong>
-                <span>{f.estudis}</span>
-                <span class="anys">{f.anys}</span>
+              <li class="llista__fila">
+                <span class="icona">{f.icona}</span>
+                <div>
+                  <strong>{f.centre}</strong>
+                  <span class="detall">{f.estudis}</span>
+                  <span class="detall">📅 {f.anys}</span>
+                </div>
               </li>
             ))
           }
@@ -92,6 +121,10 @@ const formacio = [
     margin-bottom: 2.5rem;
   }
 
+  .about__text strong {
+    color: var(--blau-fosc);
+  }
+
   .about__graella {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -102,6 +135,7 @@ const formacio = [
     background: var(--blau-clar);
     border-radius: var(--radi);
     padding: 1.5rem;
+    border-top: 4px solid var(--blau);
   }
 
   .targeta h3 {
@@ -127,20 +161,23 @@ const formacio = [
   .llista {
     display: flex;
     flex-direction: column;
-    gap: 0.8rem;
+    gap: 0.9rem;
   }
 
-  .llista li {
+  .llista__fila {
     display: flex;
-    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
   }
 
-  .llista span {
+  .icona {
+    font-size: 1.4rem;
+    line-height: 1.3;
+  }
+
+  .detall {
+    display: block;
     color: var(--text-suau);
-    font-size: 0.95rem;
-  }
-
-  .anys {
-    font-size: 0.85rem;
+    font-size: 0.9rem;
   }
 </style>

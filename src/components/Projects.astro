@@ -2,56 +2,86 @@
 // src/components/Projects.astro
 const projectes = [
   {
+    icona: '🌍',
     titol: 'Travel Dashboard',
+    imatge: '/img/travel-dashboard.png',
+    alt: 'Captura del Travel Dashboard amb el selector de ciutats',
     descripcio:
-      "Aplicació web interactiva feta només amb HTML5, CSS i JavaScript vanilla. Permet consultar informació útil abans de viatjar: selector de cinc ciutats (Barcelona, London, Paris, New York i Tokyo), targeta resum, meteorologia amb API i conversor d'euros a la moneda local.",
+      "Aplicació web interactiva feta <strong>només amb HTML5, CSS i JavaScript vanilla</strong>. Permet consultar informació útil abans de viatjar: <strong>selector de cinc ciutats</strong>, targeta resum, <strong>meteorologia</strong> amb API i <strong>conversor d'euros</strong> a la moneda local.",
     tecnologies: ['HTML', 'CSS', 'JavaScript', 'APIs'],
     enllac: 'https://github.com/rogercolls07/traveldashboard',
-    textEnllac: 'Veure a GitHub',
+    textEnllac: '💻 Veure a GitHub',
   },
   {
+    icona: '🚗',
     titol: 'JavaCar - Gestió de lloguer de vehicles',
+    imatge: null,
+    alt: '',
     descripcio:
-      'Aplicació en Java amb POO avançada: herència, interfícies i classes abstractes. Inclou càlcul de preus dinàmics, gestió de flotes (cotxes, motos i furgonetes), documentació UML i càlcul automàtic de les etiquetes ambientals de la DGT.',
+      'Aplicació en Java amb <strong>POO avançada</strong>: herència, interfícies i classes abstractes. Inclou <strong>càlcul de preus dinàmics</strong>, gestió de flotes (cotxes, motos i furgonetes), <strong>documentació UML</strong> i càlcul automàtic de les <strong>etiquetes ambientals de la DGT</strong>.',
     tecnologies: ['Java', 'POO', 'UML'],
     enllac: 'https://github.com/rogercolls07/practica-javacar-rogercolls07',
-    textEnllac: 'Veure a GitHub',
+    textEnllac: '💻 Veure a GitHub',
   },
   {
-    titol: 'Treball de Recerca: IA Generativa en l\'Educació',
+    icona: '🤖',
+    titol: "Treball de Recerca: IA Generativa en l'Educació",
+    imatge: '/img/tdr-ia.png',
+    alt: "Il·lustració d'una aula amb IA generativa",
     descripcio:
-      "Treball en equip amb dos companys sobre aplicacions, beneficis i riscos de la IA generativa a l'educació. Combina investigació teòrica amb enquestes a professors i alumnes. Nota de 10 i segon millor TdR de l'escola en totes les modalitats de Batxillerat.",
+      "Treball en equip amb dos companys sobre <strong>aplicacions, beneficis i riscos de la IA generativa</strong> a l'educació. Combina investigació teòrica amb <strong>enquestes</strong> a professors i alumnes. 🏆 <strong>Nota de 10</strong> i <strong>segon millor TdR</strong> de l'escola en tots els Batxillerats.",
     tecnologies: ['Recerca', 'Prompt engineering', 'Treball en equip'],
     enllac:
       'https://docs.google.com/document/d/1uT39c5zfMXfEQ2Dg-ImnhUoHwd8BRnUgffGNK4DKalM/edit?usp=sharing',
-    textEnllac: 'Llegir el treball',
+    textEnllac: '📄 Llegir el treball',
   },
 ];
 ---
 
 <section id="projectes" class="seccio seccio--clara">
   <div class="contenidor">
-    <h2 class="titol-seccio" data-reveal>Projectes</h2>
+    <h2 class="titol-seccio" data-reveal>🚀 Projectes</h2>
 
     <div class="projectes__graella">
       {
         projectes.map((p) => (
           <article class="projecte" data-reveal>
-            <h3>{p.titol}</h3>
-            <p>{p.descripcio}</p>
-            <ul class="etiquetes">
-              {p.tecnologies.map((t) => (
-                <li class="etiqueta">{t}</li>
-              ))}
-            </ul>
-            <a
-              href={p.enllac}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="boto boto-secundari"
-            >
-              {p.textEnllac}
-            </a>
+            {p.imatge ? (
+              <img
+                class="projecte__imatge"
+                src={p.imatge}
+                alt={p.alt}
+                width="800"
+                height="450"
+                loading="lazy"
+              />
+            ) : (
+              <div class="projecte__imatge projecte__imatge--icona" aria-hidden="true">
+                {p.icona}
+              </div>
+            )}
+
+            <div class="projecte__cos">
+              <h3>
+                {p.icona} {p.titol}
+              </h3>
+              <p>
+                <Fragment set:html={p.descripcio} />
+              </p>
+              <ul class="etiquetes">
+                {p.tecnologies.map((t) => (
+                  <li class="etiqueta">{t}</li>
+                ))}
+              </ul>
+              <a
+                href={p.enllac}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="boto boto-secundari"
+              >
+                {p.textEnllac}
+              </a>
+            </div>
           </article>
         ))
       }
@@ -66,17 +96,16 @@ const projectes = [
 
   .projectes__graella {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
     gap: 1.5rem;
   }
 
   .projecte {
     display: flex;
     flex-direction: column;
-    gap: 1rem;
     background: #fff;
     border-radius: var(--radi);
-    padding: 1.5rem;
+    overflow: hidden;
     box-shadow: 0 2px 10px rgb(0 0 0 / 0.08);
     transition: transform 0.2s, box-shadow 0.2s;
   }
@@ -86,6 +115,31 @@ const projectes = [
     box-shadow: 0 8px 20px rgb(0 0 0 / 0.12);
   }
 
+  .projecte__imatge {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    object-position: top;
+    display: block;
+    background: var(--blau-clar);
+  }
+
+  .projecte__imatge--icona {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4rem;
+    background: linear-gradient(135deg, var(--blau), var(--blau-fosc));
+  }
+
+  .projecte__cos {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1.5rem;
+    flex-grow: 1;
+  }
+
   .projecte h3 {
     color: var(--blau-fosc);
   }
@@ -93,6 +147,10 @@ const projectes = [
   .projecte p {
     color: var(--text-suau);
     flex-grow: 1;
+  }
+
+  .projecte p :global(strong) {
+    color: var(--text);
   }
 
   .projecte .boto {
