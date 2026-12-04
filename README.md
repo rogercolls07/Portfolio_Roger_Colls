@@ -2,7 +2,7 @@
  
 Portfolio web personal de **Roger Colls Téllez**, estudiant de **Desenvolupament d'Aplicacions Web (DAW)** a La Salle de Gràcia. Hi presento qui sóc, les meves habilitats i els projectes que he desenvolupat durant la formació.
  
-🌐 **Demo en directe:** [https://tu-proyecto.vercel.app](https://tu-proyecto.vercel.app)
+🌐 **Demo en directe:** [[https://tu-proyecto.vercel.app](https://tu-proyecto.vercel.app)](https://portfolio-roger-colls-lezwjq5kq-rogers-projects-a9c89994.vercel.app/)
  
 ---
  
